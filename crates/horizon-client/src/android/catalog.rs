@@ -2099,9 +2099,6 @@ impl Catalog {
         }
     }
 }
-    installed.save(home)?;
-    progress(&format!("Installed {}", project.title), 1.0);
-    Ok(1)
 }
 
 fn lookup_modrinth_by_name(title: &str, kind: Kind) -> Option<Project> {
