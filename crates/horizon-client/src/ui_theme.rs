@@ -2522,7 +2522,14 @@ impl LauncherThemeConfig {
     }
 
     pub fn resolve(&self) -> ResolvedTheme {
-        let (def_bg, def_surf, def_acc, def_gs, def_gm, def_ge, preset_light) =
+        
+    let (_, def_surf, _, def_gs, def_gm, def_ge, _) =
+    self.preset.palette_rgb();
+
+    let is_light = false;
+    let bg_rgb = 0x131313;
+    let accent_rgb = 0xFFFFFF;
+        
             self.preset.palette_rgb();
         let is_light = if self.preset == ThemePreset::DaylightFrost {
             true
