@@ -95,14 +95,14 @@ pub fn check_project(
     everything: bool,
     progress: &dyn Fn(f32),
 ) -> Result<(Version, Check), String> {
-        let mut versions = source.versions(project)?;
+            let mut versions = source.versions(project)?;
     versions.retain(|v| v.loaders.iter().any(|l| l == "fabric"));
     let version = pick(Kind::Mod, &versions, everything)
         .cloned()
         .ok_or_else(|| match versions.iter().find_map(|v| v.blocked.clone()) {
             Some(why) => format!("{} can't be downloaded from here: {why}", project.title),
             None => format!(
-                 "{} has no Fabric version Horizon can port.",
+                "{} has no Fabric version Horizon can port.",
                 project.title
             ),
         })?;
