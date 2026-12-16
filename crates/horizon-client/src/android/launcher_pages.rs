@@ -4144,10 +4144,10 @@ impl Launcher {
 
                 let rows: [(&str, &str, SettingControl<'_>); 11] = [
                     (
-                        "APPEARANCE, DPI SCALING & MOTION",
-                        "Material 3 Expressive theme studio, adaptive phone DPI scaling & animation toggles",
-                        SettingControl::SectionHeader(c.theme.preset.label(), Icon::Settings),
-                    ),
+    "DISPLAY & MOTION",
+    "Launcher scaling and animation controls",
+    SettingControl::SectionHeader("Wiltch Launcher", Icon::Settings),
+),
                     (
                         "Launcher UI scale (Phone DPI)",
                         "Adapts launcher cards, text and buttons to your screen DPI",
