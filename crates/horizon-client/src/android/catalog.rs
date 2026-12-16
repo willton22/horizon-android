@@ -1748,17 +1748,13 @@ impl Catalog {
             };
             let source = browser::source(project.source).ok_or("Unsupported download source")?;
             let count = if project.kind == Kind::Shader
-                && project.source == browser::SourceId::Modrinth
-            {
-                crate::shader_catalog::install(source.as_ref(), &project, &game, &report)?
-            } else {
-                match browser::installed::install(source.as_ref(), &project, true, &game, &report)
-    .map(|entries| entries.len())?
-                    Ok(entries) => entries.len(),
-                    Err(first_err)
-                        if project.kind == Kind::Mod
-                            && project.source == browser::SourceId::Modrinth =>
-                    {
+    && project.source == browser::SourceId::Modrinth
+{
+    crate::shader_catalog::install(source.as_ref(), &project, &game, &report)?
+} else {
+    browser::installed::install(source.as_ref(), &project, true, &game, &report)
+        .map(|entries| entries.len())?
+};
                         // Fallback for Modrinth Java mods without port-pack content: download the
                         // primary .jar into horizon-mods/ and register it in Installed.
                         install_modrinth_jar_fallback(source.as_ref(), &project, &game, &report)
