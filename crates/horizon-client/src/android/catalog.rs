@@ -1755,14 +1755,6 @@ impl Catalog {
     browser::installed::install(source.as_ref(), &project, true, &game, &report)
         .map(|entries| entries.len())?
 };
-                        // Fallback for Modrinth Java mods without port-pack content: download the
-                        // primary .jar into horizon-mods/ and register it in Installed.
-                        install_modrinth_jar_fallback(source.as_ref(), &project, &game, &report)
-                            .map_err(|_| first_err)?
-                    }
-                    Err(e) => return Err(e),
-                }
-            };
             if cancelled.load(Ordering::Relaxed) {
                 return Err("Download cancelled".into());
             }
