@@ -2530,19 +2530,7 @@ impl LauncherThemeConfig {
             self.appearance == ThemeAppearance::Light || preset_light
         };
 
-        let bg_rgb = 0x131313;} else if is_light && self.preset != ThemePreset::DaylightFrost {
-            blend_rgb(0xF4F2FA, def_acc, 0.06)
-        } else {
-            parse_hex_color(&self.custom_bg_hex).unwrap_or(def_bg)
-        };
-
-        // Ensure background matches light/dark appearance mode if user toggled appearance
-        if is_light && rgb_luminance(bg_rgb) < 0.45 {
-            bg_rgb = blend_rgb(0xF3F1FA, def_acc, 0.06);
-        } else if !is_light && rgb_luminance(bg_rgb) > 0.65 {
-            bg_rgb = 0x13111C;
-        }
-
+        let bg_rgb = 0x131313;
         let mut accent_rgb = parse_hex_color(&self.custom_accent_hex).unwrap_or(def_acc);
         // Protect accent legibility against background
         if is_light && rgb_luminance(accent_rgb) > 0.72 {
