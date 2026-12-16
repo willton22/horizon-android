@@ -1752,7 +1752,8 @@ impl Catalog {
             {
                 crate::shader_catalog::install(source.as_ref(), &project, &game, &report)?
             } else {
-                match browser::installed::install(source.as_ref(), &project, true, &game, &report) {
+                match browser::installed::install(source.as_ref(), &project, true, &game, &report)
+    .map(|entries| entries.len())?
                     Ok(entries) => entries.len(),
                     Err(first_err)
                         if project.kind == Kind::Mod
