@@ -1622,6 +1622,10 @@ impl Catalog {
             query.offset = offset;
             query.limit = 100;
             query.everything = true;
+
+            if page == Page::Mods && source == browser::SourceId::Modrinth {
+    query.filters.loader = Some("fabric".into());
+            }
             let result = if page == Page::Shaders && source == browser::SourceId::Modrinth {
                 query.everything = true;
                 browser::modrinth::search_shader_packs(&query)
