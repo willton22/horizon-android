@@ -102,7 +102,7 @@ let version = pick(Kind::Mod, &versions, everything)
         .ok_or_else(|| match versions.iter().find_map(|v| v.blocked.clone()) {
             Some(why) => format!("{} can't be downloaded from here: {why}", project.title),
             None => format!(
-                "{} has no Fabric, NeoForge or Forge version Horizon can port.",
+                ""{} has no Fabric version Horizon can port.", 
                 project.title
             ),
         })?;
