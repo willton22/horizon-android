@@ -2110,10 +2110,10 @@ fn install_modrinth_jar_fallback(
     home: &Path,
     progress: &dyn Fn(&str, f32),
 ) -> Result<usize, String> {
-    let versions = source.versions(project)?;
+        let mut versions = source.versions(project)?;
+    versions.retain(|v| v.loaders.iter().any(|l| l == "fabric"));
     let version = browser::pick(Kind::Mod, &versions, true)
-        .or_else(|| versions.iter().find(|v| v.file().is_some()))
-        .ok_or_else(|| format!("{} has no downloadable mod version.", project.title))?;
+        .ok_or_else(|| format!("{} has no downloadable Fabric mod version.", project.title))?;
     let file = version
         .file()
         .ok_or_else(|| format!("{} has no primary file.", project.title))?;
