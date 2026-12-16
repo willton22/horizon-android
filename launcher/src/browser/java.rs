@@ -95,7 +95,7 @@ pub fn check_project(
     everything: bool,
     progress: &dyn Fn(f32),
 ) -> Result<(Version, Check), String> {
-            let mut versions = source.versions(project)?;
+    let mut versions = source.versions(project)?;
     versions.retain(|v| v.loaders.iter().any(|l| l == "fabric"));
     let version = pick(Kind::Mod, &versions, everything)
         .cloned()
