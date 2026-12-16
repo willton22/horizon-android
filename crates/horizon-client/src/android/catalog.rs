@@ -1624,7 +1624,7 @@ impl Catalog {
             query.everything = true;
 
             if page == Page::Mods && source == browser::SourceId::Modrinth {
-    query.filters.loader = Some("fabric".into());
+                query.filters.loader = Some("fabric".into());
             }
             let result = if page == Page::Shaders && source == browser::SourceId::Modrinth {
                 query.everything = true;
