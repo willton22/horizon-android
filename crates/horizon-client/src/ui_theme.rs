@@ -2530,9 +2530,7 @@ impl LauncherThemeConfig {
             self.appearance == ThemeAppearance::Light || preset_light
         };
 
-        let mut bg_rgb = if self.preset == ThemePreset::Custom {
-            parse_hex_color(&self.custom_bg_hex).unwrap_or(def_bg)
-        } else if is_light && self.preset != ThemePreset::DaylightFrost {
+        let bg_rgb = 0x131313;} else if is_light && self.preset != ThemePreset::DaylightFrost {
             blend_rgb(0xF4F2FA, def_acc, 0.06)
         } else {
             parse_hex_color(&self.custom_bg_hex).unwrap_or(def_bg)
