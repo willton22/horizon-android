@@ -2531,13 +2531,7 @@ impl LauncherThemeConfig {
         };
 
         let bg_rgb = 0x131313;
-        let mut accent_rgb = parse_hex_color(&self.custom_accent_hex).unwrap_or(def_acc);
-        // Protect accent legibility against background
-        if is_light && rgb_luminance(accent_rgb) > 0.72 {
-            accent_rgb = blend_rgb(accent_rgb, 0x1E1638, 0.45);
-        } else if !is_light && rgb_luminance(accent_rgb) < 0.15 {
-            accent_rgb = blend_rgb(accent_rgb, 0xFFFFFF, 0.45);
-        }
+        let accent_rgb = 0xFFFFFF;
 
         let surf_rgb = if is_light {
             blend_rgb(bg_rgb, 0xFFFFFF, 0.72)
